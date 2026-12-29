@@ -48,7 +48,8 @@ Thank you for your interest in contributing to [learn-ai](https://github.com/dil
 - Follow the project's code style.
 - Update documentation if necessary.
 - Add tests if applicable.
-- Ensure all tests pass before submitting your changes.
+- Ensure all tests pass before submitting your changes: run `npm test`, `npm run build`, and `npm run check:site`.
+- To add an article, follow [Add an Article](README.md#add-an-article).
 - Keep your pull request focused and avoid unrelated changes.
 - Refer to the following templates and guidelines before submitting your changes:
   - [learn-ai/](./) - Root directory of the repository
