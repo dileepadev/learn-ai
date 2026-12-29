@@ -22,16 +22,16 @@ Traditional RAG relies on chunking documents and using vector embeddings to find
 
 GraphRAG converts an unstructured document collection into a structured knowledge graph and leverages LLMs to generate hierarchical summaries of this graph.
 
-```mermaid
-graph TD
-    A[Unstructured Documents] --> B[Entity & Relationship Extraction]
-    B --> C[Knowledge Graph Creation]
-    C --> D[Graph Partitioning / Community Detection]
-    D --> E[LLM Community Summarization]
-    E --> F[Hierarchical Summaries]
-    F --> G[Global Query Processing]
-    A --> H[Vector Indexing]
-    H --> I[Hybrid Search Query Processing]
+```text
+Unstructured documents
+├─► Entity and relationship extraction
+│     └─► Knowledge graph creation
+│           └─► Graph partitioning / community detection
+│                 └─► LLM community summarization
+│                       └─► Hierarchical summaries
+│                             └─► Global query processing
+└─► Vector indexing
+      └─► Hybrid search query processing
 ```
 
 ### 1. Document Extraction and Graph Creation

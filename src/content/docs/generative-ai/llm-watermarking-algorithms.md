@@ -34,10 +34,12 @@ The hash value is used to seed a random number generator that splits the vocabul
 ### 3. Logits Modification
 The raw logits $l_t \in \mathbb{R}^{|V|}$ output by the model are modified by adding a bias parameter $\delta > 0$ to the logits of the green-list tokens:
 
-$$\tilde{l}_{t, i} = \begin{cases} 
+$$
+\tilde{l}_{t, i} = \begin{cases} 
 l_{t, i} + \delta & \text{if } i \in G \\
 l_{t, i} & \text{if } i \in R 
-\end{cases}$$
+\end{cases}
+$$
 
 ### 4. Sampling
 The modified logits are passed through a softmax function, and the next token is sampled normally. Because of the bias $\delta$, the model selects green-list tokens significantly more often than would occur in unwatermarked text.

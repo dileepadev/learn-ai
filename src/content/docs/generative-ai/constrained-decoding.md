@@ -17,7 +17,7 @@ In unconstrained decoding, any token can be sampled. For structured outputs, mos
 
 Post-hoc approaches (prompt engineering, retry loops) are fragile: models fail to follow instructions reliably, and retrying is expensive and adds latency. Constrained decoding **eliminates invalid tokens before sampling** by setting their logits to $-\infty$, ensuring:
 
-$$P_\text{constrained}(x_t \mid x_{<t}) \propto \exp(\text{logits}_t) \cdot \mathbb{1}[x_t \in \mathcal{V}_\text{valid}(x_{<t})}]$$
+$$P_\text{constrained}(x_t \mid x_{<t}) \propto \exp(\text{logits}_t) \cdot \mathbb{1}[x_t \in \mathcal{V}_\text{valid}(x_{<t})]$$
 
 where $\mathcal{V}_\text{valid}(x_{<t})$ is the set of tokens that can appear at position $t$ while keeping the partial sequence completable to a valid output.
 

@@ -9,7 +9,7 @@ Video is the dominant format for human visual communication — yet it presents 
 
 A video clip of $T$ frames at resolution $H \times W$ contains $T \times H \times W$ spatiotemporal positions. For a modest 8-frame, 224×224 clip:
 
-$$8 \times 14 \times 14 = 1568 \text{ tokens (with 16×16 patches)}$$
+$$8 \times 14 \times 14 = 1568 \text{ tokens (with } 16 \times 16 \text{ patches)}$$
 
 Full 3D attention over 1568 tokens is feasible, but scaling to longer videos (32+ frames) makes full spatiotemporal attention prohibitively expensive. The field has developed several decompositions.
 

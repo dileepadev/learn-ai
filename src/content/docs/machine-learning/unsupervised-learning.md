@@ -7,7 +7,7 @@ Unsupervised learning is a type of machine learning where algorithms are trained
 
 ## How Unsupervised Learning Works
 
-Unlike supervised learning, there is no corresponding output variable ($) for the input data ($). The goal is to model the underlying structure or distribution in the data in order to learn more about it.
+Unlike supervised learning, there is no corresponding output variable ($Y$) for the input data ($X$). The goal is to model the underlying structure or distribution in the data in order to learn more about it.
 
 It's like a student learning to solve problems on their own without a teacher providing the answers. The student might start noticing that certain problems are similar and group them together.
 

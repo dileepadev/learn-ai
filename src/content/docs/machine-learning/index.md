@@ -22,7 +22,7 @@ Machine learning (ML) is a subset of artificial intelligence (AI) that focuses o
 - [Evaluation Metrics](evaluation-metrics)
 - [Model Distillation](model-distillation-explained)
 - [Synthetic Data Generation](synthetic-data-generation)
-- [Federated Learning](introduction-to-federated-learning)
+- [Federated Learning](../introduction/introduction-to-federated-learning)
 
 ### Key Concepts
 

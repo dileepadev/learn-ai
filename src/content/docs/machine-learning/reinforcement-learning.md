@@ -20,11 +20,11 @@ RL is distinct from supervised learning (which has correct answers) and unsuperv
 
 - **Agent:** The learner or decision-maker.
 - **Environment:** The world the agent interacts with.
-- **State ($):** The current situation of the agent.
-- **Action ($):** The move the agent makes.
-- **Reward ($):** Feedback signal (scalar value) indicating how good the action was.
+- **State ($S$):** The current situation of the agent.
+- **Action ($A$):** The move the agent makes.
+- **Reward ($R$):** Feedback signal (scalar value) indicating how good the action was.
 - **Policy ($\pi$):** The strategy the agent uses to determine the next action based on the current state.
-- **Value Function ($):** Estimates the expected long-term reward from a given state.
+- **Value Function ($V$):** Estimates the expected long-term reward from a given state.
 
 ## Key Types of RL Algorithms
 

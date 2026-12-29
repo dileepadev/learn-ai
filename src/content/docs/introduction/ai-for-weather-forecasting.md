@@ -115,7 +115,7 @@ The **500 hPa geopotential height Z500** is the canonical benchmark variable: it
 ### Advantages
 
 - **Speed:** Generate a 10-day global forecast in seconds on a single GPU vs. hours on a supercomputer.
-- **Cost:** $100–$1,000 per forecast vs. $100,000+ for operational NWP.
+- **Cost:** \$100–\$1,000 per forecast vs. \$100,000+ for operational NWP.
 - **Ensemble generation:** Affordable 1,000+ member ensembles for improved uncertainty quantification.
 - **Extreme event skill:** Some AI models show improved skill on rare extremes vs. IFS.
 

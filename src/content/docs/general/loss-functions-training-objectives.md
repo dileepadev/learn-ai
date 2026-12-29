@@ -49,10 +49,12 @@ MAE is more robust but provides smaller gradients when errors are small, which c
 ### Huber Loss
 Combines MSE and MAE: for small errors, it behaves like MSE (smooth gradient); for large errors, it behaves like MAE (bounded sensitivity). This balances learning speed with outlier robustness:
 
-$$L = \begin{cases}
+$$
+L = \begin{cases}
 \frac{1}{2}(y - \hat{y})^2 & \text{if } |y - \hat{y}| \leq \delta \\
 \delta(|y - \hat{y}| - \frac{\delta}{2}) & \text{otherwise}
-\end{cases}$$
+\end{cases}
+$$
 
 where $\delta$ is a tunable parameter controlling the transition point.
 

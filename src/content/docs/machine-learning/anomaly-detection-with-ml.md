@@ -13,7 +13,7 @@ Unlike most supervised learning problems, anomalies are typically rare, often un
 
 A single data point is anomalous relative to the rest of the dataset.
 
-> **Example:** A single transaction of $50,000 in an account that typically processes $200 transactions.
+> **Example:** A single transaction of \$50,000 in an account that typically processes \$200 transactions.
 
 ### Contextual Anomalies
 

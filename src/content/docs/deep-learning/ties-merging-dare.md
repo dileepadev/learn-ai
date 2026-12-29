@@ -55,10 +55,12 @@ Finally, TIES-Merging averages the remaining non-zero parameter updates that ali
 ### How DARE Works
 1. **Random Drop:** Instead of keeping the top-K% updates based on magnitude, DARE randomly drops delta parameters with a probability $p$ (often $p \ge 0.90$ or $0.99$):
    
-   $$\tilde{\Delta W}_i = \begin{cases} 
+   $$
+   \tilde{\Delta W}_i = \begin{cases} 
    0 & \text{with probability } p \\
    \Delta W_i & \text{with probability } 1-p 
-   \end{cases}$$
+   \end{cases}
+   $$
 
 2. **Rescaling:** To ensure the expected value of the updates remains unchanged, DARE rescales the surviving parameters by a factor of $1/(1-p)$:
    
