@@ -35,7 +35,8 @@ export function rewriteDocLink(url, currentDir, basePath) {
   const resolvedPath = path.posix
     .join('/', currentDir, pathname)
     .replace(DOC_PAGE_EXTENSION_PATTERN, '')
-    .replace(/\/index$/, '/');
+    .replace(/\/index$/, '/')
+    .replace(/([^/])$/, '$1/');
   const normalizedBasePath = basePath.replace(/\/$/, '');
 
   return `${normalizedBasePath}${resolvedPath}${search}${hash}`;

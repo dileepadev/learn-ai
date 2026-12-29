@@ -4,21 +4,24 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  type?: "website" | "article";
 }
 
 const {
   title,
   description = "My personal journey and notes on learning Artificial Intelligence.",
+  type = "website",
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const primaryNavItems = [
-  { label: "Introduction", href: `${base}/introduction/index` },
-  { label: "Machine Learning", href: `${base}/machine-learning/index` },
-  { label: "Deep Learning", href: `${base}/deep-learning/index` },
-  { label: "Generative AI", href: `${base}/generative-ai/index` },
-  { label: "Tools & Frameworks", href: `${base}/tools-frameworks/index` },
+  { label: "Introduction", href: `${base}/introduction/` },
+  { label: "Machine Learning", href: `${base}/machine-learning/` },
+  { label: "Deep Learning", href: `${base}/deep-learning/` },
+  { label: "Generative AI", href: `${base}/generative-ai/` },
+  { label: "Tools & Frameworks", href: `${base}/tools-frameworks/` },
 ];
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), Astro.site);
 ---
 
 <!doctype html>
@@ -30,6 +33,14 @@ const primaryNavItems = [
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <meta property="og:site_name" content="Learn AI" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
     <script is:inline>
       const theme = (() => {
         if (
@@ -49,7 +60,6 @@ const primaryNavItems = [
       } else {
         document.documentElement.classList.add("dark");
       }
-      window.localStorage.setItem("theme", theme);
     </script>
   </head>
   <body

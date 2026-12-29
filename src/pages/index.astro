@@ -1,41 +1,15 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import {
-  CATEGORY_ORDER,
-  CATEGORY_LABELS,
-  CATEGORY_DESCRIPTIONS,
-  categoryOf,
-} from "../utils/categories";
+import DocsSearch from "../components/DocsSearch.astro";
+import { CATEGORY_DESCRIPTIONS, docHref, groupBySection } from "../utils/categories";
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-const docs = await getCollection("docs");
-const totalArticles = docs.length;
-const categoryCounts = new Map<string, number>();
-const categoryDocs = new Map<string, { id: string; title: string }[]>();
-for (const doc of docs) {
-  const category = categoryOf(doc.id);
-  categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
-  const list = categoryDocs.get(category) ?? [];
-  list.push({ id: doc.id, title: doc.data.title });
-  categoryDocs.set(category, list);
-}
-const totalCategories = categoryCounts.size;
-
-const categoryHrefs = new Map<string, string>();
-for (const [category, list] of categoryDocs) {
-  list.sort((a, b) => {
-    if (a.id.endsWith("/index")) return -1;
-    if (b.id.endsWith("/index")) return 1;
-    return a.title.localeCompare(b.title);
-  });
-  categoryHrefs.set(category, `${base}/${list[0].id}`);
-}
+const sections = groupBySection(await getCollection("docs"));
+const totalArticles = sections.reduce((total, section) => total + section.articleCount, 0);
 
 const stats = [
-  { label: "Articles", value: totalArticles.toLocaleString() },
-  { label: "Categories", value: totalCategories.toString() },
+  { label: "Articles", value: totalArticles.toLocaleString("en-US") },
+  { label: "Categories", value: sections.length.toString() },
   { label: "Free & Open Source", value: "100%" },
 ];
 
@@ -52,15 +26,14 @@ const CATEGORY_ICONS: Record<string, string> = {
   general: `<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />`,
 };
 
-const features = CATEGORY_ORDER.filter((category) =>
-  categoryCounts.has(category),
-).map((category) => ({
-  name: CATEGORY_LABELS[category],
-  description: CATEGORY_DESCRIPTIONS[category],
-  count: categoryCounts.get(category) ?? 0,
-  href: categoryHrefs.get(category)!,
-  icon: `<svg class="h-6 w-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">${CATEGORY_ICONS[category] ?? ""}</svg>`,
+const features = sections.map((section) => ({
+  name: section.label,
+  description: CATEGORY_DESCRIPTIONS[section.category],
+  count: section.articleCount,
+  href: docHref(section.docs[0].id),
+  icon: `<svg class="h-6 w-6 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">${CATEGORY_ICONS[section.category] ?? ""}</svg>`,
 }));
+const largestSection = Math.max(...features.map((feature) => feature.count));
 ---
 
 <Layout title="Learn AI - My Journey into Artificial Intelligence">
@@ -88,20 +61,20 @@ const features = CATEGORY_ORDER.filter((category) =>
         fill="url(#0787a7c5-978c-4f66-83c7-11c213f99cb7)"></rect>
     </svg>
     <div
-      class="mx-auto max-w-7xl px-6 pb-24 pt-10 sm:pb-32 lg:flex lg:px-8 lg:py-40"
+      class="mx-auto max-w-7xl px-6 pb-24 pt-10 sm:pb-32 lg:flex lg:px-8 lg:py-20"
     >
       <div class="mx-auto max-w-2xl lg:mx-0 lg:max-w-xl lg:shrink-0 lg:pt-8">
-        <div class="mt-24 sm:mt-32 lg:mt-16">
+        <div class="mt-6 lg:mt-4">
           <div class="inline-flex">
             <span
-              class="rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold leading-6 text-emerald-400 ring-1 ring-inset ring-emerald-500/20"
+              class="rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold leading-6 text-emerald-700 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/20"
             >
-              {totalArticles.toLocaleString()} articles and growing
+              {totalArticles.toLocaleString("en-US")} articles and growing
             </span>
           </div>
         </div>
         <h1
-          class="mt-10 text-4xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-6xl"
+          class="mt-8 text-4xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-6xl"
         >
           Mastering Artificial Intelligence
         </h1>
@@ -112,19 +85,22 @@ const features = CATEGORY_ORDER.filter((category) =>
         </p>
         <div class="mt-10 flex items-center gap-x-6">
           <a
-            href={categoryHrefs.get("introduction")}
+            href={docHref("introduction")}
             class="rounded-md bg-emerald-500 px-3.5 py-2.5 text-sm font-semibold text-zinc-950 shadow-sm hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 transition-colors"
           >
             Start Learning
           </a>
           <a
             href="https://github.com/dileepadev/learn-ai"
-            class="text-sm font-semibold leading-6 text-zinc-900 dark:text-white hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
+            class="text-sm font-semibold leading-6 text-zinc-900 dark:text-white hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
           >
             View on GitHub <span aria-hidden="true">→</span>
           </a>
         </div>
-        <dl class="mt-16 grid grid-cols-3 gap-6 border-t border-zinc-200 dark:border-white/10 pt-8">
+        <div class="mt-10 max-w-md">
+          <DocsSearch placeholder="Search all articles, e.g. attention" />
+        </div>
+        <dl class="mt-12 grid grid-cols-3 gap-6 border-t border-zinc-200 dark:border-white/10 pt-8">
           {
             stats.map((stat) => (
               <div>
@@ -139,23 +115,33 @@ const features = CATEGORY_ORDER.filter((category) =>
           }
         </dl>
       </div>
-      <div
-        class="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:max-w-none lg:flex-none xl:ml-32"
+      <nav
+        aria-label="Sections by size"
+        class="mx-auto mt-16 w-full max-w-2xl self-center rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 sm:mt-24 lg:ml-20 lg:mr-0 lg:mt-0"
       >
-        <div class="max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
-          <div
-            class="-m-2 rounded-xl bg-zinc-900/5 dark:bg-white/5 p-2 ring-1 ring-inset ring-zinc-900/10 dark:ring-white/10 lg:-m-4 lg:rounded-2xl lg:p-4"
-          >
-            <img
-              src={`${base}/assets/houston.webp`}
-              alt="Learn AI platform overview"
-              width="2432"
-              height="1442"
-              class="w-304 rounded-md shadow-2xl ring-1 ring-zinc-900/10 dark:ring-white/10"
-            />
-          </div>
-        </div>
-      </div>
+        <p class="text-sm font-semibold text-zinc-900 dark:text-white">What is inside</p>
+        <ul class="mt-4 space-y-1">
+          {
+            features.map((feature) => (
+              <li>
+                <a
+                  href={feature.href}
+                  class="group block rounded-lg px-2 py-1.5 -mx-2 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors"
+                >
+                  <span class="flex justify-between gap-4 text-sm text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-white">
+                    {feature.name}
+                    <span class="tabular-nums text-zinc-500 dark:text-zinc-400">{feature.count}</span>
+                  </span>
+                  <span
+                    class="mt-1.5 block h-1 rounded-full bg-emerald-500"
+                    style={`width: ${Math.round((feature.count / largestSection) * 100)}%`}
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
   </div>
 
@@ -163,7 +149,7 @@ const features = CATEGORY_ORDER.filter((category) =>
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
       <div class="mx-auto max-w-2xl lg:text-center">
         <h2
-          class="text-base font-semibold leading-7 text-emerald-500 dark:text-emerald-400"
+          class="text-base font-semibold leading-7 text-emerald-700 dark:text-emerald-400"
         >
           Explore Topics
         </h2>
@@ -186,14 +172,14 @@ const features = CATEGORY_ORDER.filter((category) =>
                   <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-900/5 dark:bg-white/5 ring-1 ring-zinc-900/10 dark:ring-white/10 group-hover:bg-emerald-500/10 group-hover:ring-emerald-500/20 transition-all">
                     <Fragment set:html={feature.icon} />
                   </div>
-                  <span class="text-xs font-medium text-zinc-400 dark:text-zinc-500">
+                  <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                     {feature.count} articles
                   </span>
                 </dt>
                 <dd class="mt-4">
                   <a
                     href={feature.href}
-                    class="text-base font-semibold text-zinc-900 dark:text-white hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
+                    class="text-base font-semibold text-zinc-900 dark:text-white hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
                   >
                     {feature.name}
                     <span class="absolute inset-0" />
