@@ -1,0 +1,129 @@
+---
+interface Props {
+  placeholder?: string;
+}
+
+const { placeholder = "Search all articles..." } = Astro.props;
+const indexUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/search-index.json`;
+---
+
+<docs-search class="block" data-index={indexUrl}>
+  <form role="search">
+    <label class="relative block">
+      <span class="sr-only">Search all articles</span>
+      <svg
+        class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 dark:text-zinc-400"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+        ><path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg
+      >
+      <input
+        type="search"
+        class="w-full rounded-lg border border-zinc-300 dark:border-white/20 bg-zinc-50 dark:bg-zinc-900 py-2 pl-9 pr-3 text-base lg:text-sm text-zinc-900 dark:text-white placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        placeholder={placeholder}
+        autocomplete="off"
+      />
+    </label>
+  </form>
+  <p
+    data-status
+    role="status"
+    class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 empty:hidden"
+  >
+  </p>
+  <ul data-results class="mt-3 space-y-3 text-sm empty:hidden"></ul>
+</docs-search>
+
+<script>
+  import { searchDocs } from "../utils/search.js";
+
+  type Entry = Parameters<typeof searchDocs>[0][number];
+
+  const MAX_RESULTS = 20;
+  let index: Promise<Entry[]> | undefined;
+
+  function loadIndex(url: string) {
+    index ??= fetch(url).then((response) => {
+      if (!response.ok) throw new Error(`Search index returned ${response.status}`);
+      return response.json();
+    });
+    // A failed load can be tried again on the next keystroke.
+    index.catch(() => (index = undefined));
+    return index;
+  }
+
+  class DocsSearch extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = "true";
+
+      const input = this.querySelector("input")!;
+      const status = this.querySelector<HTMLElement>("[data-status]")!;
+      const results = this.querySelector<HTMLElement>("[data-results]")!;
+      const url = this.dataset.index!;
+
+      const update = async () => {
+        const query = input.value;
+        const active = query.trim() !== "";
+        this.toggleAttribute("data-active", active);
+
+        if (!active) {
+          status.textContent = "";
+          results.replaceChildren();
+          return;
+        }
+
+        let found: Entry[];
+
+        try {
+          found = searchDocs(await loadIndex(url), query);
+        } catch {
+          status.textContent = "Search could not load. Check your connection and try again.";
+          results.replaceChildren();
+          return;
+        }
+
+        if (query !== input.value) return;
+
+        status.textContent =
+          found.length === 0
+            ? "No articles match your search."
+            : found.length > MAX_RESULTS
+              ? `Showing ${MAX_RESULTS} of ${found.length} matches.`
+              : `${found.length} ${found.length === 1 ? "match" : "matches"}.`;
+        results.replaceChildren(...found.slice(0, MAX_RESULTS).map(renderResult));
+      };
+
+      input.addEventListener("focus", () => loadIndex(url).catch(() => {}), { once: true });
+      input.addEventListener("input", update);
+      this.querySelector("form")!.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        await update();
+        results.querySelector("a")?.click();
+      });
+    }
+  }
+
+  function renderResult(entry: Entry) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    const section = document.createElement("span");
+
+    link.href = entry.href;
+    link.textContent = entry.title;
+    link.className =
+      "font-medium text-zinc-900 dark:text-white hover:text-emerald-700 dark:hover:text-emerald-400";
+    section.textContent = entry.section;
+    section.className = "block text-xs text-zinc-500 dark:text-zinc-400";
+    item.append(link, section);
+    return item;
+  }
+
+  customElements.define("docs-search", DocsSearch);
+</script>

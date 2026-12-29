@@ -35,10 +35,62 @@ export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
 
 export const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS);
 
+/** Astro drops `/index`, so a section page such as `nlp-llm/index.md` has the id `nlp-llm`. */
+export function isSectionPage(id: string) {
+  return !id.includes("/");
+}
+
 export function categoryOf(id: string) {
-  return id.includes("/") ? id.split("/")[0] : "general";
+  return id.split("/")[0];
 }
 
 export function labelFor(category: string) {
   return CATEGORY_LABELS[category] ?? category;
+}
+
+/** The trailing slash matches the built files, which saves a redirect on GitHub Pages. */
+export function docHref(id: string) {
+  return `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${id}/`;
+}
+
+interface Doc {
+  id: string;
+  data: { title: string };
+}
+
+export interface Section<T extends Doc> {
+  category: string;
+  label: string;
+  /** The section page first, then the articles by title. */
+  docs: T[];
+  articleCount: number;
+}
+
+export function groupBySection<T extends Doc>(docs: T[]): Section<T>[] {
+  const groups = new Map<string, T[]>();
+
+  for (const doc of docs) {
+    const category = categoryOf(doc.id);
+    groups.set(category, [...(groups.get(category) ?? []), doc]);
+  }
+
+  const known = CATEGORY_ORDER.filter((category) => groups.has(category));
+  const other = [...groups.keys()].filter((category) => !CATEGORY_ORDER.includes(category)).sort();
+
+  return [...known, ...other].map((category) => {
+    const sorted = groups
+      .get(category)!
+      .sort(
+        (a, b) =>
+          Number(isSectionPage(b.id)) - Number(isSectionPage(a.id)) ||
+          a.data.title.localeCompare(b.data.title),
+      );
+
+    return {
+      category,
+      label: labelFor(category),
+      docs: sorted,
+      articleCount: sorted.filter((doc) => !isSectionPage(doc.id)).length,
+    };
+  });
 }
