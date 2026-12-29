@@ -49,11 +49,13 @@ The environment returns explicit signals:
 
 ### 4. Reward Shaping
 Rewards are calculated using precise deterministic scoring:
-$$R(x, y) = \begin{cases}
+$$
+R(x, y) = \begin{cases}
 +1.0 & \text{if all unit tests pass} \\
 -0.5 & \text{if compilation/syntax error} \\
 \frac{N_{\text{passed}}}{N_{\text{total}}} - \gamma \cdot \text{TimePenalty} & \text{if partial test pass}
-\end{cases}$$
+\end{cases}
+$$
 
 ## Key Optimization Algorithms in RLEF
 

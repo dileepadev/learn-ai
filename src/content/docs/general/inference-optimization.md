@@ -3,7 +3,7 @@ title: "Inference Optimization: Making AI Models Faster and Cheaper"
 description: "Techniques to reduce latency and cost of AI model inference through caching, batching, and architecture choices."
 ---
 
-An API call takes 2 seconds. Your system needs responses in 100ms. Running 10,000 inferences per day costs $500, but your budget is $50. Inference optimization addresses these constraints.
+An API call takes 2 seconds. Your system needs responses in 100ms. Running 10,000 inferences per day costs \$500, but your budget is \$50. Inference optimization addresses these constraints.
 
 ## The Latency Bottlenecks
 

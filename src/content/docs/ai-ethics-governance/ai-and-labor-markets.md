@@ -162,7 +162,7 @@ Several jurisdictions have tested unconditional cash transfers to evaluate labor
 | Finland (2017–2018) | 2,000 unemployed adults, €560/month | Improved wellbeing; modest employment effect |
 | Stockton SEED (2019–2021) | 125 residents, $500/month | Full-time employment rose 28% vs. control group |
 | GiveDirectly Kenya | Ongoing, $0.75/day | Recipients invest in assets and small businesses |
-| Alaska Permanent Fund | All residents, ~$1,000–$2,000/year | Established; reduces poverty without reducing employment |
+| Alaska Permanent Fund | All residents, ~\$1,000–\$2,000/year | Established; reduces poverty without reducing employment |
 
 ### Robot Tax Proposals
 

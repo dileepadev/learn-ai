@@ -205,8 +205,8 @@ A fundamental problem with standard parameterizations: **optimal hyperparameters
 
 **μP** (Yang et al., 2022) addresses this with a parameterization where the optimal learning rate (and other hyperparameters) is provably width-independent — a property called **hyperparameter transfer (HPT)**:
 
-$$W^L \sim \mathcal{N}\!\left(0,\; \frac{\sigma_\text{init}^2}{\text{fan\_in}}\right) \quad \text{(μP input layers)}$$
-$$W^h \sim \mathcal{N}\!\left(0,\; \frac{\sigma_\text{init}^2}{\text{fan\_in}}\right) \quad \text{(μP hidden layers)}$$
+$$W^L \sim \mathcal{N}\!\left(0,\; \frac{\sigma_\text{init}^2}{\text{fan\_in}}\right) \quad (\mu\text{P input layers)}$$
+$$W^h \sim \mathcal{N}\!\left(0,\; \frac{\sigma_\text{init}^2}{\text{fan\_in}}\right) \quad (\mu\text{P hidden layers)}$$
 
 The key difference from standard parameterization: forward pass activations are divided by $\sqrt{n}$ at hidden layers, and the learning rate for hidden layers scales as $1/n$ (where $n$ is width). This ensures that the magnitude of weight updates is the same relative to weight magnitude regardless of width.
 

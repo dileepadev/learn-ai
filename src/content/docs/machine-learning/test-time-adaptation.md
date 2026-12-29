@@ -159,7 +159,7 @@ Most TTA methods apply a single gradient step per batch. Multiple steps per batc
 
 ### Learning Rate Tuning
 
-TTA is sensitive to learning rate. Too large: catastrophic forgetting of source knowledge. Too small: insufficient adaptation. Common practice is to use a learning rate $10\text{–}100\times$ smaller than the original training learning rate.
+TTA is sensitive to learning rate. Too large: catastrophic forgetting of source knowledge. Too small: insufficient adaptation. Common practice is to use a learning rate $10$–$100\times$ smaller than the original training learning rate.
 
 ### Failure Modes
 

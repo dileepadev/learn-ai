@@ -3,7 +3,7 @@ title: "AI for Coral Farming and Ocean Restoration"
 description: Explore how artificial intelligence is accelerating coral reef restoration — from autonomous underwater vehicles and thermal bleaching alerts to genetic selection models and reef health monitoring.
 ---
 
-Coral reefs cover less than 1% of the ocean floor yet support roughly 25% of all marine species. They provide food security for over a billion people, protect coastlines from storm surge, and generate an estimated $\$375$ billion annually in goods and services. Yet by 2050, scientists project that over 90% of the world's coral reefs will be severely degraded if warming trends continue.
+Coral reefs cover less than 1% of the ocean floor yet support roughly 25% of all marine species. They provide food security for over a billion people, protect coastlines from storm surge, and generate an estimated \$375 billion annually in goods and services. Yet by 2050, scientists project that over 90% of the world's coral reefs will be severely degraded if warming trends continue.
 
 Coral restoration — once a niche conservation effort limited to small nurseries in the Florida Keys or Australia's Great Barrier Reef — is now a global, data-intensive enterprise. Artificial intelligence is transforming nearly every stage: identifying bleaching events from satellite data, breeding thermally resilient coral using genetic AI, operating autonomous underwater planting robots, and monitoring reef recovery over time.
 

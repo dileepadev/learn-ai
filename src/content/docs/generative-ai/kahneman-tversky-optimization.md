@@ -39,10 +39,12 @@ Where:
 
 The KTO utility function $h(r)$ is defined as:
 
-$$h(r) = \begin{cases} 
+$$
+h(r) = \begin{cases} 
 1 - e^{-r} & \text{if } r > 0 \text{ (Gain)} \\
 \lambda (e^r - 1) & \text{if } r \le 0 \text{ (Loss)}
-\end{cases}$$
+\end{cases}
+$$
 
 Here, $\lambda > 1$ is the loss aversion coefficient (typically set between $1.33$ and $2.0$), ensuring that negative feedback is weighted more heavily than positive feedback.
 

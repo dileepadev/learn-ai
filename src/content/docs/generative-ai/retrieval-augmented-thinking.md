@@ -9,7 +9,7 @@ Chain-of-Thought (CoT) prompting dramatically improves LLM reasoning by decompos
 
 ## The Core Problem: Parametric Reasoning is Brittle
 
-Consider this problem: *"What is the capital gain tax rate for a single filer in California earning $\$180,000$ in 2024, and how does it compare to the federal rate?"*
+Consider this problem: *"What is the capital gain tax rate for a single filer in California earning \$180,000 in 2024, and how does it compare to the federal rate?"*
 
 A standard CoT approach would have the model reason step-by-step from its training data. But:
 - Tax rates change annually

@@ -28,7 +28,7 @@ RAGAS evaluates along four primary axes. All use an LLM as judge and require no 
 
 **Faithfulness** measures whether the generated answer is factually grounded in the retrieved context — i.e., can every claim in the answer be inferred from the context?
 
-$$\text{Faithfulness} = \frac{\text{# claims in answer that are supported by context}}{\text{# total claims in answer}}$$
+$$\text{Faithfulness} = \frac{\text{\# claims in answer that are supported by context}}{\text{\# total claims in answer}}$$
 
 An LLM extracts individual claims from the answer and then checks each one against the context. A score of 1.0 means fully grounded; lower scores indicate hallucination.
 
@@ -63,7 +63,7 @@ where $P@k$ is precision at rank $k$ and $\text{rel}(k)$ is 1 if chunk $k$ is re
 
 **Context recall** measures whether the retrieved context contains all the information needed to answer the question, using ground-truth answers as reference (when available):
 
-$$\text{Context Recall} = \frac{\text{# claims in ground-truth answer that can be attributed to context}}{\text{# total claims in ground-truth answer}}$$
+$$\text{Context Recall} = \frac{\text{\# claims in ground-truth answer that can be attributed to context}}{\text{\# total claims in ground-truth answer}}$$
 
 If the retriever misses important documents, context recall will be low even if what was retrieved is useful.
 

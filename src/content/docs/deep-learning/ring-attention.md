@@ -30,12 +30,10 @@ Given $P$ devices in a ring:
 3. **Overlapped Execution:** While device $i$ is computing attention between its local $Q_i$ and the newly received $K$ and $V$ blocks, it asynchronously triggers the next transfer of $K$ and $V$ to the next device.
 4. **Reduction:** After $P-1$ steps, every device has computed the attention of its local $Q_i$ against the entire sequence's Keys and Values. The outputs are aggregated using the FlashAttention rescaling trick.
 
-```mermaid
-graph LR
-    GPU0[GPU 0: Q0, K0, V0] -->|K0, V0| GPU1[GPU 1: Q1, K1, V1]
-    GPU1 -->|K1, V1| GPU2[GPU 2: Q2, K2, V2]
-    GPU2 -->|K2, V2| GPU3[GPU 3: Q3, K3, V3]
-    GPU3 -->|K3, V3| GPU0
+```text
+┌─► GPU 0 ──K0,V0──► GPU 1 ──K1,V1──► GPU 2 ──K2,V2──► GPU 3 ─┐
+│   (Q0)             (Q1)             (Q2)             (Q3)   │
+└──────────────────────────── K3,V3 ◄─────────────────────────┘
 ```
 
 Because communication of $K, V$ blocks occurs concurrently with the block-wise attention matrix multiplications, the communication overhead is almost fully hidden behind execution time.

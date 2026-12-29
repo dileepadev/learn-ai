@@ -112,7 +112,7 @@ AI models are being used to:
 
 ## Infrastructure and Engineering Applications
 
-Beyond climate science, permafrost thaw directly threatens built infrastructure. An estimated $\$217$ billion of Arctic infrastructure — roads, pipelines, buildings — sits on permafrost that is projected to thaw significantly by 2050.
+Beyond climate science, permafrost thaw directly threatens built infrastructure. An estimated \$217 billion of Arctic infrastructure — roads, pipelines, buildings — sits on permafrost that is projected to thaw significantly by 2050.
 
 AI applications here include:
 

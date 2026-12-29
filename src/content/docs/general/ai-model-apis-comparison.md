@@ -10,8 +10,8 @@ You need an LLM for your product. Should you use OpenAI's GPT-4o, Claude from An
 ### OpenAI
 
 **Models:**
-- GPT-4o (multimodal, $0.03 input / $0.06 output per 1k tokens)
-- GPT-4o Mini ($0.15 input / $0.60 output per 1M tokens)
+- GPT-4o (multimodal, \$0.03 input / \$0.06 output per 1k tokens)
+- GPT-4o Mini (\$0.15 input / \$0.60 output per 1M tokens)
 - GPT-3.5 Turbo (legacy, cheaper)
 
 **Strengths:**
@@ -31,9 +31,9 @@ You need an LLM for your product. Should you use OpenAI's GPT-4o, Claude from An
 ### Anthropic
 
 **Models:**
-- Claude 3.5 Sonnet ($3 input / $15 output per 1M tokens)
-- Claude 3 Opus ($15 input / $75 output per 1M tokens)
-- Claude 3 Haiku ($0.80 input / $4 output per 1M tokens)
+- Claude 3.5 Sonnet (\$3 input / \$15 output per 1M tokens)
+- Claude 3 Opus (\$15 input / \$75 output per 1M tokens)
+- Claude 3 Haiku (\$0.80 input / \$4 output per 1M tokens)
 
 **Strengths:**
 - Constitutional AI (alignment focus)
@@ -52,8 +52,8 @@ You need an LLM for your product. Should you use OpenAI's GPT-4o, Claude from An
 ### Google
 
 **Models:**
-- Gemini 1.5 Pro ($7.50 input / $30 output per 1M tokens)
-- Gemini 1.5 Flash ($0.075 input / $0.30 output per 1M tokens)
+- Gemini 1.5 Pro (\$7.50 input / \$30 output per 1M tokens)
+- Gemini 1.5 Flash (\$0.075 input / \$0.30 output per 1M tokens)
 - Gemini 1.0 Pro (legacy)
 
 **Strengths:**
@@ -99,7 +99,7 @@ You need an LLM for your product. Should you use OpenAI's GPT-4o, Claude from An
 |--------|--------|-----------|--------|------|
 | **Capability** | 9/10 | 9/10 | 8/10 | 7/10 |
 | **Speed** | 8/10 | 6/10 | 9/10 | 5-8/10 |
-| **Cost** | $$ | $$$ | $ | Free (self-hosted) |
+| **Cost** | Medium | High | Low | Free (self-hosted) |
 | **Context Window** | 128k | 200k | 1M | 8k-128k |
 | **Multi-modal** | Good | Good | Excellent | Limited |
 | **Alignment** | Good | Excellent | Good | Not focus |
