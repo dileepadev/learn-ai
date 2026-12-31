@@ -11,13 +11,13 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
-- Nothing recorded yet.
+- Changes for the next release are available in development branches.
 
-## [1.0.0] - 2026-12-31
+## [v1.0.0] - 2026-12-31
 
 First stable release: more than 1,100 articles in ten sections, published at [dileepadev.github.io/learn-ai](https://dileepadev.github.io/learn-ai/).
 
-### Added
+### Added - v1.0.0
 
 - Search across every article by title, description, and section, on the home page, article pages, and the 404 page.
 - Landing pages for NLP & LLMs, Computer Vision, Reinforcement Learning, AI Ethics & Governance, and General, which returned 404 before.
@@ -28,7 +28,7 @@ First stable release: more than 1,100 articles in ten sections, published at [di
 - A workflow that tests, builds, and checks every pull request. The deploy workflow runs the same checks before publishing.
 - Instructions in the README for running the site and adding an article.
 
-### Changed
+### Changed - v1.0.0
 
 - Pages are about 65 KB on average, down from about 600 KB. The sidebar lists the current section instead of every article, and the built site went from 680 MB to 82 MB.
 - The sidebar opens at the current article.
@@ -36,7 +36,7 @@ First stable release: more than 1,100 articles in ten sections, published at [di
 - The theme follows the system setting until a visitor chooses one.
 - Upgraded to Astro 7. Node.js 22.23.4 or later is now required.
 
-### Fixed
+### Fixed - v1.0.0
 
 - Section landing pages were filed under General, with the wrong breadcrumb.
 - Broken links on the Generative AI, Machine Learning, and AI ethics pages.
@@ -45,9 +45,15 @@ First stable release: more than 1,100 articles in ten sections, published at [di
 - Two diagrams that showed as source code.
 - Page titles that appeared twice in 47 articles.
 
-### Removed
+### Removed - v1.0.0
 
 - The unused Astro starter image.
 
-[Unreleased]: https://github.com/dileepadev/learn-ai/compare/v1.0.0...main
-[1.0.0]: https://github.com/dileepadev/learn-ai/releases/tag/v1.0.0
+<!-- e.g., -->
+<!-- Unreleased -->
+<!-- v2.0.0 -->
+<!-- v1.0.0 -->
+<!-- v0.0.1 -->
+
+[Unreleased]: https://github.com/dileepadev/learn-ai/branches
+[v1.0.0]: https://github.com/dileepadev/learn-ai/releases/tag/v1.0.0
